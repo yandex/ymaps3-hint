@@ -1,6 +1,6 @@
 import type {LngLatBounds, LngLat, PolygonGeometry} from '@yandex/ymaps3-types/common/types';
 
-import {YMapHint} from '../src';
+import {YMapHint} from '../index';
 
 describe('YMapHint', () => {
     const BOUNDS: LngLatBounds = [
