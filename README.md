@@ -2,7 +2,6 @@
 
 ---
 
-[![Build Status](https://github.com/yandex/ymaps3-hint/workflows/Run%20tests/badge.svg)](https://github.com/yandex/ymaps3-hint/actions/workflows/tests.yml)
 [![npm version](https://badge.fury.io/js/@yandex%2Fymaps3-hint.svg)](https://badge.fury.io/js/@yandex%2Fymaps3-hint)
 [![npm](https://img.shields.io/npm/dm/@yandex/ymaps3-hint.svg)](https://www.npmjs.com/package/@yandex/ymaps3-hint)
 
