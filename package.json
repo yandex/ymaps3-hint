@@ -1,5 +1,5 @@
 {
-  "version": "0.0.5",
+  "version": "0.0.6",
   "name": "@yandex/ymaps3-hint",
   "description": "Hints for Yandex Maps JS API 3.0",
   "scripts": {
