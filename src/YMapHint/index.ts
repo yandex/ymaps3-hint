@@ -58,7 +58,6 @@ class YMapHint extends ymaps3.YMapGroupEntity<YMapHintProps> {
                 );
         };
 
-    private _destroyDomContext!: Function;
     private _detachDom!: DomDetach;
     private _element!: HTMLElement | null;
     private _hintElement!: HTMLElement;
@@ -120,7 +119,6 @@ class YMapHint extends ymaps3.YMapGroupEntity<YMapHintProps> {
     }
 
     protected _onDetach(): void {
-        this._destroyDomContext();
         this._detachDom();
         this._element = null;
     }
