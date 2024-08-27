@@ -1,1 +1,2 @@
 export {YMapHint, YMapHintContext} from './YMapHint';
+export * from './types';

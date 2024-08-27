@@ -23,7 +23,6 @@
     "yandex-maps-hint"
   ],
   "devDependencies": {
-    "@yandex/ymaps3-cli": "^0.0.8",
     "@types/got": "9.6.12",
     "@types/jest": "^29.5.3",
     "@types/jsdom": "21.1.1",
@@ -31,7 +30,8 @@
     "@types/react-dom": "18.2.6",
     "@typescript-eslint/eslint-plugin": "6.0.0",
     "@typescript-eslint/parser": "6.0.0",
-    "@yandex/ymaps3-types": "^0.0.14",
+    "@yandex/ymaps3-cli": "^0.0.15",
+    "@yandex/ymaps3-types": "^0.0.27",
     "cross-fetch": "4.0.0",
     "css-loader": "6.8.1",
     "dotenv": "16.3.1",
