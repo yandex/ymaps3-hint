@@ -2,6 +2,8 @@
   "version": "0.0.8",
   "name": "@yandex/ymaps3-hint",
   "description": "Hints for Yandex Maps JS API 3.0",
+  "types": "./dist/types/index.d.ts",
+  "main": "./dist/esm/index.js",
   "scripts": {
     "test": "jest",
     "lint": "eslint ./",
@@ -9,6 +11,7 @@
     "build:dev": "webpack --mode=development",
     "build:prod": "webpack --mode=production --node-env=production",
     "build:esm": "rm -rf ./dist/esm && tsc --project tsconfig.build.json --target es2018 --module es6 --outDir dist/esm",
+    "examples": "ymaps3-cli example --input=example --output=dist/example",
     "watch": "webpack --watch",
     "start": "webpack serve",
     "bump": "npm version patch --no-git-tag-version && npm run bump:git",
