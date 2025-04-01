@@ -1,5 +1,5 @@
 {
-  "version": "0.0.9",
+  "version": "0.1.1",
   "name": "@yandex/ymaps3-hint",
   "description": "Hints for Yandex Maps JS API 3.0",
   "types": "./dist/types/index.d.ts",
@@ -10,7 +10,7 @@
     "build": "npm run build:prod && npm run build:esm",
     "build:dev": "webpack --mode=development",
     "build:prod": "webpack --mode=production --node-env=production",
-    "build:esm": "rm -rf ./dist/esm && tsc --project tsconfig.build.json --target es2018 --module es6 --outDir dist/esm",
+    "build:esm": "ESM_BUILD=true webpack --mode=production --node-env=production",
     "examples": "ymaps3-cli example --input=example --output=dist/example",
     "watch": "webpack --watch",
     "start": "webpack serve",
@@ -46,6 +46,7 @@
     "identity-obj-proxy": "3.0.0",
     "jest": "29.6.1",
     "jsdom": "22.1.0",
+    "mini-css-extract-plugin": "^2.9.2",
     "postcss-loader": "^8.1.1",
     "prettier": "3.0.0",
     "style-loader": "3.3.3",
