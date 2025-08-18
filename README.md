@@ -17,40 +17,63 @@ The package is located in the `dist` folder:
 - `dist/esm` es6 modules for direct connection in your project
 - `dist/index.js` Yandex JS Module
 
-to use Yandex JS Module you need to add your module loading handler to JS API
+Recommended use `@yandex/ymaps3-hint` as usual npm package.
 
-```js
-ymaps3.import.loaders.unshift(async (pkg) => {
-  if (!pkg.includes('ymaps3-hint')) {
-    return;
-  }
+### Usage with npm
 
-  if (location.href.includes('localhost')) {
-    await ymaps3.import.script(`/dist/index.js`);
-  } else {
-    // You can use another CDN
-    await ymaps3.import.script(`https://unpkg.com/${pkg}/dist/index.js`);
-  }
+Install `@yandex/ymaps3-hint` package from npm:
 
-  const [_, pkgName] = pkg.split('@');
-  Object.assign(ymaps3, window[`@${pkgName}`]);
-  return window[`@${pkgName}`];
-});
+```sh
+npm install @yandex/ymaps3-hint
 ```
 
-and in your final code just use `ymaps3.import`
+The JS API is loaded dynamically, so the package must be used after the main JS API has loaded:
 
 ```js
-const LOCATION = {center: [25.205247, 25.077816], zoom: 10};
+await ymaps3.ready; // waiting for the main JS API to load.
 
+// ...
+
+const {YMapHint} = await import('@yandex/ymaps3-hint');
+
+// ...
+
+map.addChild(new YMapHint(props));
+```
+
+You also need to import css styles into your project:
+
+```css
+/* index.css */
+@import '@yandex/ymaps3-hint/dist/esm/index.css';
+```
+
+### Usage without npm
+
+You can use CDN with module loading handler in JS API on your page.
+
+By default `ymaps3.import` can load self modules.
+Just use `ymaps3.registerCdn` and `ymaps3.import`:
+
+```js
+// register in `ymaps3.import` which CDN to take the package from
+ymaps3.import.registerCdn('https://cdn.jsdelivr.net/npm/{package}', '@yandex/ymaps3-hint@latest');
+
+// ...
+
+// import package from CDN
+const {YMapHint, YMapHintContext} = await ymaps3.import('@yandex/ymaps3-hint');
+```
+
+## Working with the package
+
+```js
 async function main() {
-  const {YMapHint, YMapHintContext} = await ymaps3.import('@yandex/ymaps3-hint@0.0.1');
-
   const map = new ymaps3.YMap(document.getElementById('app'), {location: LOCATION});
 
-  map.addChild(new YMapDefaultSchemeLayer());
+  map.addChild(new ymaps3.YMapDefaultSchemeLayer());
 
-  const defaultFeatures = new YMapDefaultFeaturesLayer();
+  const defaultFeatures = new ymaps3.YMapDefaultFeaturesLayer();
   map.addChild(defaultFeatures);
 
   const hint = new YMapHint({
@@ -82,7 +105,7 @@ async function main() {
     })()
   );
 
-  map.addChild(new YMapMarker({coordinates: LOCATION.center, properties: {hint: 'Some hint'}}));
+  map.addChild(new ymaps3.YMapMarker({coordinates: LOCATION.center, properties: {hint: 'Some hint'}}));
 }
 main();
 ```
@@ -90,8 +113,6 @@ main();
 ### React version
 
 ```jsx
-const {YMapHint, YMapHintContext} = reactify.module(await ymaps3.import('@yandex/ymaps3-hint@0.0.1'));
-
 ReactDOM.render(
   <React.StrictMode>
     <App />
