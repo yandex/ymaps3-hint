@@ -22,7 +22,7 @@ module.exports = (args, env, dir = process.cwd()) => {
                     test: /\.(ts|tsx)$/i,
                     loader: 'ts-loader',
                     options: {
-                        compilerOptions: {declaration: true, declarationDir: 'dist/types'},
+                        compilerOptions: {module: 'ESNext', declaration: true, declarationDir: 'dist/types'},
                         onlyCompileBundledFiles: true
                     },
                     exclude: ['/node_modules/']
